@@ -1,6 +1,6 @@
 use crate::math::vec2::Vec2;
 use crate::physics::bounds::Bounds;
-use crate::physics::objects::ball::Ball;
+use crate::physics::ball::Ball;
 
 #[derive(Debug)]
 pub struct World {

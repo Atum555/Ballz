@@ -1,3 +1,3 @@
+pub mod ball;
 pub mod bounds;
-pub mod objects;
 pub mod world;
