@@ -1,21 +1,10 @@
-use gpui::{
-    App, AppContext, Bounds, ParentElement, Render, Size, Styled, WindowBounds, div, px, rgb, white,
-};
+mod physics;
+mod world;
+
+use gpui::{App, AppContext, Bounds, Size, WindowBounds, px};
 use gpui_platform::application;
 
-struct HelloWord;
-
-impl Render for HelloWord {
-    fn render(
-        &mut self,
-        _window: &mut gpui::Window,
-        _cx: &mut gpui::prelude::Context<Self>,
-    ) -> impl gpui::prelude::IntoElement {
-        div()
-            .bg(rgb(0x101010))
-            .child(div().size(px(30.)).bg(white()).rounded_full())
-    }
-}
+use world::World;
 
 fn main() {
     application().run(|cx: &mut App| {
@@ -32,7 +21,7 @@ fn main() {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
                 ..Default::default()
             },
-            |_, cx| cx.new(|_| HelloWord {}),
+            |_, cx| cx.new(|_| World::new()),
         )
         .unwrap();
         cx.activate(true);
