@@ -1,6 +1,6 @@
 use std::time::Instant;
 
-use gpui::{Context, IntoElement, ParentElement, Render, Styled, Window, div, px, rgb};
+use gpui::{Context, IntoElement, ParentElement, Render, Styled, Window, div, px, rgb, white};
 
 use crate::physics::world::World;
 
@@ -46,7 +46,7 @@ impl Render for WorldView {
                     .left(px((ball.position().x - ball.radius()) * 100.))
                     .size(px(ball.radius() * 2. * 100.))
                     .rounded_full()
-                    .bg(rgb(0xf38ba8))
+                    .bg(white())
             }))
     }
 }
