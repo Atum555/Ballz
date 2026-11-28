@@ -5,6 +5,7 @@ use crate::physics::objects::ball::Ball;
 #[derive(Debug)]
 pub struct World {
     bounds: Bounds,
+    gravity: Vec2,
     balls: Vec<Ball>,
 }
 
@@ -12,7 +13,8 @@ impl World {
     pub fn new() -> Self {
         Self {
             bounds: Bounds::new(Vec2::new(0., 0.), Vec2::new(0., 0.)),
-            balls: vec![Ball::new(Vec2::new(30., 40.), Vec2::new(126., 166.), 25.)],
+            gravity: Vec2::new(0., 10.),
+            balls: vec![Ball::new(Vec2::new(1., 1.), Vec2::new(5., -3.), 0.3)],
         }
     }
 
@@ -22,7 +24,7 @@ impl World {
 
     pub fn step(&mut self, dt: f32) {
         for ball in &mut self.balls {
-            ball.integrate(dt);
+            ball.integrate(self.gravity, dt);
             self.bounds.resolve(ball);
         }
     }

@@ -16,7 +16,8 @@ impl Ball {
         }
     }
 
-    pub fn integrate(&mut self, dt: f32) {
+    pub fn integrate(&mut self, acceleration: Vec2, dt: f32) {
+        self.velocity += acceleration * dt;
         self.position += self.velocity * dt;
     }
 

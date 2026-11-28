@@ -30,7 +30,7 @@ impl Render for WorldView {
 
         let size = window.viewport_size();
         self.world
-            .set_bounds(f32::from(size.width), f32::from(size.height));
+            .set_bounds(f32::from(size.width) / 100., f32::from(size.height) / 100.);
 
         self.advance(dt);
         window.request_animation_frame();
@@ -42,9 +42,9 @@ impl Render for WorldView {
             .children(self.world.balls().iter().map(|ball| {
                 div()
                     .absolute()
-                    .top(px(ball.position().y - ball.radius()))
-                    .left(px(ball.position().x - ball.radius()))
-                    .size(px(ball.radius() * 2.))
+                    .top(px((ball.position().y - ball.radius()) * 100.))
+                    .left(px((ball.position().x - ball.radius()) * 100.))
+                    .size(px(ball.radius() * 2. * 100.))
                     .rounded_full()
                     .bg(rgb(0xf38ba8))
             }))
