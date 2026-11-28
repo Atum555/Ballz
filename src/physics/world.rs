@@ -1,0 +1,33 @@
+use crate::math::vec2::Vec2;
+use crate::physics::bounds::Bounds;
+use crate::physics::objects::ball::Ball;
+
+#[derive(Debug)]
+pub struct World {
+    bounds: Bounds,
+    balls: Vec<Ball>,
+}
+
+impl World {
+    pub fn new() -> Self {
+        Self {
+            bounds: Bounds::new(Vec2::new(0., 0.), Vec2::new(0., 0.)),
+            balls: vec![Ball::new(Vec2::new(30., 40.), Vec2::new(126., 166.), 25.)],
+        }
+    }
+
+    pub fn balls(&self) -> &[Ball] {
+        &self.balls
+    }
+
+    pub fn step(&mut self, dt: f32) {
+        for ball in &mut self.balls {
+            ball.integrate(dt);
+            self.bounds.resolve(ball);
+        }
+    }
+
+    pub fn set_bounds(&mut self, width: f32, height: f32) {
+        self.bounds = Bounds::new(Vec2::new(0., 0.), Vec2::new(width, height));
+    }
+}

@@ -16,6 +16,10 @@ impl Ball {
         }
     }
 
+    pub fn integrate(&mut self, dt: f32) {
+        self.position += self.velocity * dt;
+    }
+
     pub fn position(&self) -> Vec2 {
         self.position
     }
@@ -24,27 +28,16 @@ impl Ball {
         self.radius
     }
 
-    pub fn step(&mut self, dt: f32, width_limit: f32, height_limit: f32) {
-        self.position += self.velocity * dt;
+    pub fn set_x(&mut self, x: f32) {
+        self.position.x = x;
+    }
 
-        if self.position.x + self.radius >= width_limit {
-            self.position.x = width_limit - self.radius;
-            self.velocity.x = -self.velocity.x;
-        }
+    pub fn set_y(&mut self, y: f32) {
+        self.position.y = y;
+    }
 
-        if self.position.x - self.radius < 0. {
-            self.position.x = self.radius;
-            self.velocity.x = -self.velocity.x;
-        }
-
-        if self.position.y + self.radius >= height_limit {
-            self.position.y = height_limit - self.radius;
-            self.velocity.y = -self.velocity.y;
-        }
-
-        if self.position.y - self.radius < 0. {
-            self.position.y = self.radius;
-            self.velocity.y = -self.velocity.y;
-        }
+    pub fn bounce(&mut self, direction: Vec2) {
+        let n = self.velocity.dot(direction);
+        self.velocity -= direction * n * 2.;
     }
 }

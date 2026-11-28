@@ -1,11 +1,11 @@
 mod math;
 mod physics;
-mod world;
+mod world_view;
 
 use gpui::{App, AppContext, Bounds, Size, TitlebarOptions, WindowBounds, px};
 use gpui_platform::application;
 
-use world::World;
+use crate::world_view::WorldView;
 
 fn main() {
     application().run(|cx: &mut App| {
@@ -26,7 +26,7 @@ fn main() {
                 }),
                 ..Default::default()
             },
-            |_, cx| cx.new(|_| World::new()),
+            |_, cx| cx.new(|_| WorldView::new()),
         )
         .unwrap();
         cx.activate(true);
