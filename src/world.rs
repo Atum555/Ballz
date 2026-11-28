@@ -2,7 +2,7 @@ use std::time::Instant;
 
 use gpui::{Context, IntoElement, ParentElement, Render, Styled, Window, div, px, rgb};
 
-use crate::physics::{objects::ball::Ball, position::Position, velocity::Velocity};
+use crate::{math::vec2::Vec2, physics::objects::ball::Ball};
 
 pub struct World {
     ball: Ball,
@@ -12,7 +12,7 @@ pub struct World {
 impl World {
     pub fn new() -> World {
         World {
-            ball: Ball::new(Position::new(30., 40.), Velocity::new(126., 166.), 25.),
+            ball: Ball::new(Vec2::new(30., 40.), Vec2::new(126., 166.), 25.),
             last_tick: Instant::now(),
         }
     }
@@ -34,8 +34,8 @@ impl Render for World {
         div().size_full().relative().bg(rgb(0x101010)).child(
             div()
                 .absolute()
-                .top(px(self.ball.position().y() - self.ball.radius()))
-                .left(px(self.ball.position().x() - self.ball.radius()))
+                .top(px(self.ball.position().y - self.ball.radius()))
+                .left(px(self.ball.position().x - self.ball.radius()))
                 .size(px(self.ball.radius() * 2.))
                 .rounded_full()
                 .bg(rgb(0xf38ba8)),

@@ -1,14 +1,14 @@
-use crate::physics::{position::Position, velocity::Velocity};
+use crate::math::vec2::Vec2;
 
 #[derive(Debug)]
 pub struct Ball {
-    position: Position,
-    velocity: Velocity,
+    position: Vec2,
+    velocity: Vec2,
     radius: f32,
 }
 
 impl Ball {
-    pub fn new(position: Position, velocity: Velocity, radius: f32) -> Self {
+    pub fn new(position: Vec2, velocity: Vec2, radius: f32) -> Self {
         Self {
             position,
             velocity,
@@ -16,7 +16,7 @@ impl Ball {
         }
     }
 
-    pub fn position(&self) -> Position {
+    pub fn position(&self) -> Vec2 {
         self.position
     }
 
@@ -29,22 +29,22 @@ impl Ball {
 
         if self.position.x + self.radius >= width_limit {
             self.position.x = width_limit - self.radius;
-            self.velocity.flip_x();
+            self.velocity.x = -self.velocity.x;
         }
 
         if self.position.x - self.radius < 0. {
             self.position.x = self.radius;
-            self.velocity.flip_x();
+            self.velocity.x = -self.velocity.x;
         }
 
         if self.position.y + self.radius >= height_limit {
             self.position.y = height_limit - self.radius;
-            self.velocity.flip_y();
+            self.velocity.y = -self.velocity.y;
         }
 
         if self.position.y - self.radius < 0. {
             self.position.y = self.radius;
-            self.velocity.flip_y();
+            self.velocity.y = -self.velocity.y;
         }
     }
 }
