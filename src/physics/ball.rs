@@ -2,9 +2,9 @@ use crate::math::vec2::Vec2;
 
 #[derive(Debug)]
 pub struct Ball {
-    position: Vec2,
-    velocity: Vec2,
-    radius: f32,
+    pub position: Vec2,
+    pub velocity: Vec2,
+    pub radius: f32,
 }
 
 impl Ball {

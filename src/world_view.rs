@@ -50,9 +50,9 @@ impl Render for WorldView {
             .children(self.world.balls().iter().map(|ball| {
                 div()
                     .absolute()
-                    .top(px((ball.position().y - ball.radius()) * 100.))
-                    .left(px((ball.position().x - ball.radius()) * 100.))
-                    .size(px(ball.radius() * 2. * 100.))
+                    .top(px((ball.position.y - ball.radius) * 100.))
+                    .left(px((ball.position.x - ball.radius) * 100.))
+                    .size(px(ball.radius * 2. * 100.))
                     .rounded_full()
                     .bg(white())
             }))
