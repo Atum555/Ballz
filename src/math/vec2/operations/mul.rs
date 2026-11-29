@@ -19,3 +19,11 @@ impl MulAssign<f32> for Vec2 {
         self.y *= rhs;
     }
 }
+
+impl Mul<Vec2> for f32 {
+    type Output = Vec2;
+
+    fn mul(self, rhs: Vec2) -> Self::Output {
+        rhs * self
+    }
+}
