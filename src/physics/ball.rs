@@ -55,7 +55,7 @@ impl Ball {
         let speed_into = -self.velocity.dot(normal);
 
         if speed_into > REST_SPEED {
-            self.velocity += 2. * self.restitution_coefficient * normal * speed_into;
+            self.velocity += (1. + self.restitution_coefficient) * normal * speed_into;
         } else if speed_into >= -REST_SPEED {
             self.velocity += normal * speed_into;
             self.position += normal * depth;
