@@ -94,3 +94,10 @@ impl std::ops::Div<f32> for Vec2 {
         }
     }
 }
+
+impl std::ops::DivAssign<f32> for Vec2 {
+    fn div_assign(&mut self, rhs: f32) {
+        self.x /= rhs;
+        self.y /= rhs;
+    }
+}
