@@ -14,7 +14,13 @@ impl World {
         Self {
             bounds: Bounds::new(Vec2::new(0., 0.), Vec2::new(0., 0.)),
             gravity: Vec2::new(0., 10.),
-            balls: vec![Ball::new(Vec2::new(1., 1.), Vec2::new(5., -3.), 0.3, 1.)],
+            balls: vec![Ball::new(
+                Vec2::new(1., 1.),
+                Vec2::new(5., -3.),
+                0.3,
+                1.,
+                0.87,
+            )],
         }
     }
 

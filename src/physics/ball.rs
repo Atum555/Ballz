@@ -3,6 +3,7 @@ use std::f32::consts::PI;
 use crate::math::vec2::Vec2;
 use crate::physics::forces::air_drag;
 
+const REST_SPEED: f32 = 0.001;
 const SPHERE_DRAG_COEFFICIENT: f32 = 0.47;
 
 #[derive(Debug)]
@@ -11,15 +12,23 @@ pub struct Ball {
     pub velocity: Vec2,
     pub radius: f32,
     pub weight: f32,
+    pub restitution_coefficient: f32,
 }
 
 impl Ball {
-    pub fn new(position: Vec2, velocity: Vec2, radius: f32, weight: f32) -> Self {
+    pub fn new(
+        position: Vec2,
+        velocity: Vec2,
+        radius: f32,
+        weight: f32,
+        restitution_coefficient: f32,
+    ) -> Self {
         Self {
             position,
             velocity,
             radius,
             weight,
+            restitution_coefficient,
         }
     }
 
@@ -42,24 +51,14 @@ impl Ball {
         self.velocity += acceleration * dt;
     }
 
-    pub fn position(&self) -> Vec2 {
-        self.position
-    }
+    pub fn bounce(&mut self, normal: Vec2, depth: f32) {
+        let speed_into = -self.velocity.dot(normal);
 
-    pub fn radius(&self) -> f32 {
-        self.radius
-    }
-
-    pub fn set_x(&mut self, x: f32) {
-        self.position.x = x;
-    }
-
-    pub fn set_y(&mut self, y: f32) {
-        self.position.y = y;
-    }
-
-    pub fn bounce(&mut self, direction: Vec2) {
-        let n = self.velocity.dot(direction);
-        self.velocity -= direction * n * 2.;
+        if speed_into > REST_SPEED {
+            self.velocity += 2. * self.restitution_coefficient * normal * speed_into;
+        } else if speed_into >= -REST_SPEED {
+            self.velocity += normal * speed_into;
+            self.position += normal * depth;
+        }
     }
 }

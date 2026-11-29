@@ -13,24 +13,24 @@ impl Bounds {
     }
 
     pub fn resolve(&self, ball: &mut Ball) {
-        if ball.position().x - ball.radius() < self.min.x {
-            ball.set_x(self.min.x + ball.radius());
-            ball.bounce(Vec2::new(1., 0.));
+        let depth = self.min.x - (ball.position.x - ball.radius);
+        if depth > 0. {
+            ball.bounce(Vec2::new(1., 0.), depth);
         }
 
-        if ball.position().x + ball.radius() > self.max.x {
-            ball.set_x(self.max.x - ball.radius());
-            ball.bounce(Vec2::new(-1., 0.));
+        let depth = (ball.position.x + ball.radius) - self.max.x;
+        if depth > 0. {
+            ball.bounce(Vec2::new(-1., 0.), depth);
         }
 
-        if ball.position().y - ball.radius() < self.min.y {
-            ball.set_y(self.min.y + ball.radius());
-            ball.bounce(Vec2::new(0., 1.));
+        let depth = self.min.y - (ball.position.y - ball.radius);
+        if depth > 0. {
+            ball.bounce(Vec2::new(0., 1.), depth);
         }
 
-        if ball.position().y + ball.radius() > self.max.y {
-            ball.set_y(self.max.y - ball.radius());
-            ball.bounce(Vec2::new(0., -1.));
+        let depth = (ball.position.y + ball.radius) - self.max.y;
+        if depth > 0. {
+            ball.bounce(Vec2::new(0., -1.), depth);
         }
     }
 }
