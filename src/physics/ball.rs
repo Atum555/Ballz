@@ -61,4 +61,12 @@ impl Ball {
             self.position += normal * depth;
         }
     }
+
+    pub fn color(&self) -> u32 {
+        let red = 0xffu8;
+        let green = 0xffu8 - ((self.velocity.x + 3.) / 6. * (0xff as f32)) as u8;
+        let blue = 0xffu8 - ((self.velocity.y + 3.) / 6. * (0xff as f32)) as u8;
+        let color = u32::from_be_bytes([0, red, green, blue]);
+        color
+    }
 }
